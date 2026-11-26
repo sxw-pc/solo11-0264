@@ -1,0 +1,6 @@
+[
+ {"event_id":"p1","op":"request","id":"case-a","workload":"pod-a","priority":10,"at":20,"deadline":40},
+ {"event_id":"p2","op":"seat","id":"seat-a","case":"case-a","node":"node-c","domain":"rack-c","capacity":1,"generation":1},
+ {"event_id":"p3","op":"ready","id":"seat-a","generation":1,"launch_receipt":"healthy-pod-a"},
+ {"event_id":"p4","op":"execute","id":"exec-a","case":"case-a","generation":1,"at":30}
+]

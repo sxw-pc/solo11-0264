@@ -1,0 +1,4 @@
+[
+ {"event_id":"path-1","op":"open","id":"loss-b","case":"case-b","at":35},
+ {"event_id":"path-2","op":"assess","window":"loss-b","rate":2,"cap":100}
+]

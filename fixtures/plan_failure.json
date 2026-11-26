@@ -1,0 +1,7 @@
+[
+ {"event_id":"pf1","op":"execute","id":"late-exec","case":"case-a","generation":1,"at":31},
+ {"event_id":"pf2","op":"request","id":"case-b","workload":"pod-b","priority":8,"at":31,"deadline":45},
+ {"event_id":"pf3","op":"seat","id":"seat-b","case":"case-b","node":"node-d","domain":"rack-d","capacity":1,"generation":1},
+ {"event_id":"pf4","op":"ready","id":"seat-b","generation":1,"launch_receipt":"healthy-pod-b"},
+ {"event_id":"pf5","op":"execute","id":"blocked-exec","case":"case-b","generation":1,"at":35}
+]

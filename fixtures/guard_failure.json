@@ -1,0 +1,5 @@
+[
+ {"event_id":"gf1","op":"evaluate","workload":"pod-b","at":30},
+ {"event_id":"gf2","op":"exemption","id":"bad-role","workload":"pod-b","at":30,"until":60,"owner":"same","platform":"same"},
+ {"event_id":"gf3","op":"evaluate","workload":"pod-a","at":51}
+]

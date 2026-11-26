@@ -1,0 +1,5 @@
+[
+ {"event_id":"lf1","op":"settle","id":"credit-again","window":"loss-a","rate":2,"cap":100,"amount":10,"actor":"billing"},
+ {"event_id":"lf2","op":"reverse","id":"credit-a","reason":"incorrect-window"},
+ {"event_id":"lf3","op":"assess","window":"loss-a","rate":2,"cap":8}
+]

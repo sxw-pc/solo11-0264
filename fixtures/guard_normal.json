@@ -1,0 +1,6 @@
+[
+ {"event_id":"g1","op":"contract","id":"svc-a","tenant":"tenant-a","service":"checkout","revision":1,"min_alive":2},
+ {"event_id":"g2","op":"workload","id":"pod-a","guard":"svc-a","node":"node-a","domain":"rack-a","generation":1,"alive":true},
+ {"event_id":"g3","op":"workload","id":"pod-b","guard":"svc-a","node":"node-b","domain":"rack-b","generation":1,"alive":true},
+ {"event_id":"g4","op":"exemption","id":"grant-a","workload":"pod-a","at":10,"until":50,"owner":"owner-a","platform":"platform-a"}
+]

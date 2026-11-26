@@ -1,0 +1,6 @@
+[
+ {"event_id":"l1","op":"open","id":"loss-a","case":"case-a","at":30},
+ {"event_id":"l2","op":"restore","id":"restore-a","window":"loss-a","workload":"pod-a","at":35,"launch_receipt":"recovered-pod-a"},
+ {"event_id":"l3","op":"assess","window":"loss-a","rate":2,"cap":100},
+ {"event_id":"l4","op":"settle","id":"credit-a","window":"loss-a","rate":2,"cap":100,"amount":10,"actor":"billing"}
+]
