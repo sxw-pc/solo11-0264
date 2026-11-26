@@ -1,0 +1,7 @@
+[
+  {
+    "event_id": "load-root",
+    "op": "resolve",
+    "slot": "program"
+  }
+]

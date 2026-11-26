@@ -1,0 +1,14 @@
+[
+  {
+    "event_id": "packages_end-program",
+    "op": "install",
+    "slot": "program",
+    "artifact": "f2"
+  },
+  {
+    "event_id": "packages_end-runtime",
+    "op": "install",
+    "slot": "runtime",
+    "artifact": "lib2"
+  }
+]

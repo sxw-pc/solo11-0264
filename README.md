@@ -11,3 +11,5 @@ python -m unittest discover -s tests -v
 ```
 
 单入口可用 `python -m preemptcourt guard --db state.sqlite --fixture fixtures/guard_normal.json`，在同一个新库按 `guard`、`plan`、`loss` 顺序运行正常样例，再运行对应失败样例。原始命令、业务决定和各表状态可从事件重放复核。
+
+`package` simulates publication, installation and removal of ABI-bearing build artifacts in local logical slots. `loader resolve` checks ABI dependencies transitively and encounters missing or ambiguous providers explicitly. Use the `packages_start.json`, `packages_app_first.json` and `packages_resolve.json` fixtures in sequence, then use `replay` to verify.

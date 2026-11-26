@@ -1,0 +1,8 @@
+[
+  {
+    "event_id": "packages_library_first-runtime",
+    "op": "install",
+    "slot": "runtime",
+    "artifact": "lib2"
+  }
+]

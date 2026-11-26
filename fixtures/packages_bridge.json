@@ -1,0 +1,14 @@
+[
+  {
+    "event_id": "packages_bridge-extra",
+    "op": "install",
+    "slot": "extra",
+    "artifact": "bridge"
+  },
+  {
+    "event_id": "packages_bridge-program",
+    "op": "install",
+    "slot": "program",
+    "artifact": "f2"
+  }
+]

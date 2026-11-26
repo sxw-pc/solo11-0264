@@ -1,0 +1,8 @@
+[
+  {
+    "event_id": "packages_app_first-program",
+    "op": "install",
+    "slot": "program",
+    "artifact": "f2"
+  }
+]
