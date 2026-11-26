@@ -1,0 +1,7 @@
+[
+  {"op":"retain","event_id":"archive-a","id":"archive-a","case":"case-a","at":40,"retain_until":55,"owner":"records"},
+  {"op":"read","event_id":"read-a","id":"archive-a"},
+  {"op":"expire","event_id":"expire-a-early","id":"archive-a","at":54},
+  {"op":"expire","event_id":"expire-a","id":"archive-a","at":55},
+  {"op":"read","event_id":"read-a-after-expiry","id":"archive-a"}
+]

@@ -11,3 +11,10 @@ python -m unittest discover -s tests -v
 ```
 
 单入口可用 `python -m preemptcourt guard --db state.sqlite --fixture fixtures/guard_normal.json`，在同一个新库按 `guard`、`plan`、`loss` 顺序运行正常样例，再运行对应失败样例。原始命令、业务决定和各表状态可从事件重放复核。
+
+`notice` 为租户记录离线联系人、发送案情状态并接收原收件方签收。`archive` 为已回退的案件或恢复已经结束的执行案件保留审阅副本，到期后可关闭档案读取。两者均能走原事件重放。运行原三个 normal 样例后，可对同一库运行下列两个样例。
+
+```sh
+python -m preemptcourt notice --db state.sqlite --fixture fixtures/notice_normal.json
+python -m preemptcourt archive --db state.sqlite --fixture fixtures/archive_normal.json
+```

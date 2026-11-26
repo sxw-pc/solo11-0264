@@ -1,0 +1,6 @@
+[
+  {"op":"contact","event_id":"contact-a","tenant":"tenant-a","recipient":"duty-desk-a","revision":1},
+  {"op":"send","event_id":"notice-a","id":"notice-a","case":"case-a","at":32},
+  {"op":"ack","event_id":"bad-ack-a","id":"notice-a","recipient":"duty-desk-b","at":33},
+  {"op":"ack","event_id":"ack-a","id":"notice-a","recipient":"duty-desk-a","at":34}
+]
