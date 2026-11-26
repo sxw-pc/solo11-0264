@@ -45,6 +45,34 @@ class Business(unittest.TestCase):
         self.assertEqual(one(self.db,"SELECT liable FROM loss_windows WHERE id='loss-a'")['liable'],'authorized')
         self.assertEqual(act(self.db,'loss',{'event_id':'assess-liable','op':'assess','window':'loss-a','rate':2,'cap':100})['liable'],'authorized')
 
+    def test_workload_recreation_invalidates_old_interrupt_exemption(self):
+        self.fixture('guard_normal')
+        self.assertEqual(act(self.db,'guard',{'event_id':'pod-a-v2','op':'workload','id':'pod-a','guard':'svc-a','node':'node-c','domain':'rack-c','generation':2,'alive':True})['decision'],'workload_observed')
+        self.assertEqual(one(self.db,"SELECT status FROM protection_grants WHERE id='grant-a'")['status'],'stale')
+        self.assertEqual(act(self.db,'guard',{'event_id':'evaluate-v2','op':'evaluate','workload':'pod-a','at':20})['decision'],'protected_minimum')
+
+    def test_fault_domain_floor_changes_candidate_decision(self):
+        self.fixture('guard_normal')
+        self.assertEqual(act(self.db,'guard',{'event_id':'domain-v2','op':'contract','id':'svc-a','tenant':'tenant-a','service':'checkout','revision':2,'min_alive':1,'min_domains':2})['decision'],'guard_active')
+        self.assertEqual(act(self.db,'guard',{'event_id':'domain-check','op':'evaluate','workload':'pod-b','at':20})['decision'],'protected_minimum')
+
+    def test_partial_restoration_reduces_weighted_loss_without_closing_case(self):
+        self.fixture('guard_normal');self.fixture('plan_normal')
+        self.assertEqual(act(self.db,'loss',{'event_id':'open-partial','op':'open','id':'loss-partial','case':'case-a','at':30})['decision'],'loss_open')
+        first=act(self.db,'loss',{'event_id':'half','op':'restore','id':'half','window':'loss-partial','workload':'pod-a','at':35,'restored_pct':50,'launch_receipt':'half-capacity'})
+        self.assertEqual(first,{'decision':'partially_restored','remaining_pct':50})
+        self.assertEqual(act(self.db,'loss',{'event_id':'premature-assess','op':'assess','window':'loss-partial','rate':2,'cap':100})['decision'],'assessment_denied')
+        second=act(self.db,'loss',{'event_id':'full','op':'restore','id':'full','window':'loss-partial','workload':'pod-a','at':37,'restored_pct':50,'launch_receipt':'full-capacity'})
+        self.assertEqual(second,{'decision':'restored','remaining_pct':0})
+        self.assertEqual(act(self.db,'loss',{'event_id':'weighted-assess','op':'assess','window':'loss-partial','rate':2,'cap':100})['amount'],12)
+
+    def test_loss_start_and_restoration_identity_are_bound_to_executed_case(self):
+        self.fixture('guard_normal');self.fixture('plan_normal')
+        self.assertEqual(act(self.db,'loss',{'event_id':'late-start','op':'open','id':'loss-late','case':'case-a','at':32})['decision'],'invalid_loss_start')
+        self.assertEqual(act(self.db,'loss',{'event_id':'exact-start','op':'open','id':'loss-exact','case':'case-a','at':30})['decision'],'loss_open')
+        self.assertEqual(act(self.db,'loss',{'event_id':'other-pod-restore','op':'restore','id':'other-pod','window':'loss-exact','workload':'pod-b','at':35,'launch_receipt':'healthy-b'})['decision'],'restore_denied')
+        self.assertEqual(one(self.db,"SELECT status FROM loss_windows WHERE id='loss-exact'")['status'],'open')
+
     def test_preemption_loss_uses_execution_and_restore_receipts(self):
         self.base()
         self.assertEqual(one(self.db,"SELECT alive FROM workloads WHERE id='pod-a'")['alive'],1)

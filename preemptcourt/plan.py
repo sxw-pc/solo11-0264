@@ -38,8 +38,9 @@ def handle(db,x):
         if not case or case['status']!='planned' or not workload or not guard or guard['revision']!=case['guard_revision'] or not seat or x['at']>case['deadline'] or workload['generation']!=x['generation']:
             return {'decision':'execution_denied'}
         alive=one(db,'SELECT COUNT(*) n FROM workloads WHERE guard_id=? AND alive=1',(guard['id'],))['n']
-        exemption=one(db,"SELECT 1 FROM protection_grants WHERE workload_id=? AND status='active' AND until_ts>=?",(workload['id'],x['at']))
-        if alive-1<guard['min_alive'] and not exemption:return {'decision':'protected_minimum'}
+        exemption=one(db,"SELECT 1 FROM protection_grants WHERE workload_id=? AND workload_generation=? AND status='active' AND until_ts>=?",(workload['id'],workload['generation'],x['at']))
+        domains={r['domain'] for r in many(db,'SELECT domain FROM workloads WHERE guard_id=? AND alive=1 AND id!=?',(guard['id'],workload['id']))}
+        if (alive-1<guard['min_alive'] or len(domains)<guard['min_domains']) and not exemption:return {'decision':'protected_minimum'}
         db.execute('INSERT INTO execution_receipts VALUES(?,?,?,?,?)',(x['id'],x['case'],workload['generation'],'terminated',x['at']))
         db.execute('UPDATE workloads SET alive=0 WHERE id=?',(workload['id'],))
         db.execute("UPDATE preemption_cases SET status='executed' WHERE id=?",(x['case'],))
