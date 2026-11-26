@@ -1,0 +1,7 @@
+[
+  {
+    "event_id": "drain-right",
+    "op": "pop",
+    "channel": "right"
+  }
+]

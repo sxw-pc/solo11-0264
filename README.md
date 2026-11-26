@@ -11,3 +11,5 @@ python -m unittest discover -s tests -v
 ```
 
 单入口可用 `python -m preemptcourt guard --db state.sqlite --fixture fixtures/guard_normal.json`，在同一个新库按 `guard`、`plan`、`loss` 顺序运行正常样例，再运行对应失败样例。原始命令、业务决定和各表状态可从事件重放复核。
+
+`channel` and `stage` exercise durable bounded FIFOs and single-input transforms. Run `channel` with `fixtures/channel_full.json`, then `stage` with `fixtures/stage_backpressure.json` on the same local database to observe both directions block.

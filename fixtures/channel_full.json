@@ -1,0 +1,26 @@
+[
+  {
+    "event_id": "create-left",
+    "op": "create",
+    "channel": "left",
+    "capacity": 1
+  },
+  {
+    "event_id": "create-right",
+    "op": "create",
+    "channel": "right",
+    "capacity": 1
+  },
+  {
+    "event_id": "push-left",
+    "op": "push",
+    "channel": "left",
+    "data": "A"
+  },
+  {
+    "event_id": "push-right",
+    "op": "push",
+    "channel": "right",
+    "data": "B"
+  }
+]

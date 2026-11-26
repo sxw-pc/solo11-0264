@@ -1,0 +1,16 @@
+[
+  {
+    "event_id": "move-left",
+    "op": "move",
+    "source": "left",
+    "target": "right",
+    "prefix": "left:"
+  },
+  {
+    "event_id": "move-right",
+    "op": "move",
+    "source": "right",
+    "target": "left",
+    "prefix": "right:"
+  }
+]

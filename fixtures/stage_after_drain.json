@@ -1,0 +1,9 @@
+[
+  {
+    "event_id": "after-drain",
+    "op": "move",
+    "source": "left",
+    "target": "right",
+    "prefix": "left:"
+  }
+]
