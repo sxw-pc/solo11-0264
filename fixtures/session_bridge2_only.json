@@ -1,0 +1,61 @@
+[
+  {
+    "event_id": "b2-open",
+    "op": "open",
+    "id": "upgrade-b2",
+    "contract": "continuous",
+    "target_program": "f2",
+    "target_runtime": "lib2"
+  },
+  {
+    "event_id": "b2-step-extra",
+    "op": "step",
+    "session": "upgrade-b2",
+    "slot": "extra",
+    "artifact": "bridge2",
+    "set_binds": {"abi1": "runtime"}
+  },
+  {
+    "event_id": "b2-launch-f1",
+    "op": "launch",
+    "session": "upgrade-b2",
+    "request_id": "b2-req-1",
+    "slot": "program"
+  },
+  {
+    "event_id": "b2-step-runtime",
+    "op": "step",
+    "session": "upgrade-b2",
+    "slot": "runtime",
+    "artifact": "lib2",
+    "set_binds": {"abi1": "extra"}
+  },
+  {
+    "event_id": "b2-step-program",
+    "op": "step",
+    "session": "upgrade-b2",
+    "slot": "program",
+    "artifact": "f2",
+    "drop_binds": ["abi1"],
+    "set_binds": {"abi2": "runtime"}
+  },
+  {
+    "event_id": "b2-launch-f2",
+    "op": "launch",
+    "session": "upgrade-b2",
+    "request_id": "b2-req-2",
+    "slot": "program"
+  },
+  {
+    "event_id": "b2-step-extra-back",
+    "op": "step",
+    "session": "upgrade-b2",
+    "slot": "extra",
+    "remove": true
+  },
+  {
+    "event_id": "b2-confirm",
+    "op": "confirm",
+    "session": "upgrade-b2"
+  }
+]

@@ -1,0 +1,80 @@
+[
+  {
+    "event_id": "rb-open",
+    "op": "open",
+    "id": "upgrade-rb",
+    "contract": "continuous",
+    "target_program": "f2",
+    "target_runtime": "lib2"
+  },
+  {
+    "event_id": "rb-launch-f1",
+    "op": "launch",
+    "session": "upgrade-rb",
+    "request_id": "rb-req-1",
+    "slot": "program"
+  },
+  {
+    "event_id": "rb-step-bridge",
+    "op": "step",
+    "session": "upgrade-rb",
+    "slot": "extra",
+    "artifact": "bridge"
+  },
+  {
+    "event_id": "rb-step-f2",
+    "op": "step",
+    "session": "upgrade-rb",
+    "slot": "program",
+    "artifact": "f2"
+  },
+  {
+    "event_id": "rb-launch-f2",
+    "op": "launch",
+    "session": "upgrade-rb",
+    "request_id": "rb-req-2",
+    "slot": "program"
+  },
+  {
+    "event_id": "rb-step-runtime",
+    "op": "step",
+    "session": "upgrade-rb",
+    "slot": "runtime",
+    "artifact": "lib2",
+    "set_binds": {"abi2": "runtime"}
+  },
+  {
+    "event_id": "rb-request",
+    "op": "rollback",
+    "session": "upgrade-rb"
+  },
+  {
+    "event_id": "rb-step-runtime-back",
+    "op": "step",
+    "session": "upgrade-rb",
+    "slot": "runtime",
+    "artifact": "lib1",
+    "drop_binds": ["abi2"]
+  },
+  {
+    "event_id": "rb-launch-during",
+    "op": "launch",
+    "session": "upgrade-rb",
+    "request_id": "rb-req-3",
+    "slot": "program"
+  },
+  {
+    "event_id": "rb-step-program-back",
+    "op": "step",
+    "session": "upgrade-rb",
+    "slot": "program",
+    "artifact": "f1"
+  },
+  {
+    "event_id": "rb-step-remove-bridge",
+    "op": "step",
+    "session": "upgrade-rb",
+    "slot": "extra",
+    "remove": true
+  }
+]

@@ -1,0 +1,49 @@
+[
+  {
+    "event_id": "cat2-p-f1",
+    "op": "publish",
+    "artifact": "f1",
+    "provides": [],
+    "requires": ["abi1"]
+  },
+  {
+    "event_id": "cat2-p-f2",
+    "op": "publish",
+    "artifact": "f2",
+    "provides": [],
+    "requires": ["abi2"]
+  },
+  {
+    "event_id": "cat2-p-lib1",
+    "op": "publish",
+    "artifact": "lib1",
+    "provides": ["abi1"],
+    "requires": []
+  },
+  {
+    "event_id": "cat2-p-lib2",
+    "op": "publish",
+    "artifact": "lib2",
+    "provides": ["abi2", "new-base"],
+    "requires": []
+  },
+  {
+    "event_id": "cat2-p-bridge2",
+    "op": "publish",
+    "artifact": "bridge2",
+    "provides": ["abi1"],
+    "requires": ["new-base"]
+  },
+  {
+    "event_id": "cat2-install-program",
+    "op": "install",
+    "slot": "program",
+    "artifact": "f1"
+  },
+  {
+    "event_id": "cat2-install-runtime",
+    "op": "install",
+    "slot": "runtime",
+    "artifact": "lib1"
+  }
+]

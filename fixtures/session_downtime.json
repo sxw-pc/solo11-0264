@@ -1,0 +1,50 @@
+[
+  {
+    "event_id": "down-open",
+    "op": "open",
+    "id": "upgrade-down",
+    "contract": "downtime",
+    "target_program": "f2",
+    "target_runtime": "lib2"
+  },
+  {
+    "event_id": "down-req-1",
+    "op": "launch",
+    "session": "upgrade-down",
+    "request_id": "down-req-1",
+    "slot": "program"
+  },
+  {
+    "event_id": "down-step-program",
+    "op": "step",
+    "session": "upgrade-down",
+    "slot": "program",
+    "artifact": "f2"
+  },
+  {
+    "event_id": "down-req-2",
+    "op": "launch",
+    "session": "upgrade-down",
+    "request_id": "down-req-2",
+    "slot": "program"
+  },
+  {
+    "event_id": "down-step-runtime",
+    "op": "step",
+    "session": "upgrade-down",
+    "slot": "runtime",
+    "artifact": "lib2"
+  },
+  {
+    "event_id": "down-req-3",
+    "op": "launch",
+    "session": "upgrade-down",
+    "request_id": "down-req-3",
+    "slot": "program"
+  },
+  {
+    "event_id": "down-confirm",
+    "op": "confirm",
+    "session": "upgrade-down"
+  }
+]
